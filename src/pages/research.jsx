@@ -1,7 +1,7 @@
-import Header from "../components/Header";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import "./Research.css";
+import Header from "../components/header.jsx";
+import Navbar from "../components/navbar.jsx";
+import Footer from "../components/footer.jsx";
+import "../styles/research.css";
 
 function Research() {
   return (
@@ -193,4 +193,4 @@ function Research() {
   );
 }
 
-export default ProfessionalExperience;
+export default Research;

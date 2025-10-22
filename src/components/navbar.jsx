@@ -21,7 +21,7 @@ function Navbar() {
       <button onClick={toggleMenu}>☰ Menu</button>
       <div className={open ? "menu" : "hidden"}>
         {links.map((item) => (
-          <a key={item} href={`/frontend/${item.toLowerCase()}.html`}>
+          <a key={item} href={`/src/pages/${item.toLowerCase()}.jsx`}>
             {item}
           </a>
         ))}
