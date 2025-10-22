@@ -6,9 +6,7 @@ import "../styles/education.css";
 function Education() {
   return (
     <>
-      <Header />
-      <Navbar />
-      
+
       <main>
         <section>
           <h2>The University of Toledo College of Medicine and Life Sciences</h2>
@@ -64,7 +62,6 @@ function Education() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

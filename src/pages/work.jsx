@@ -6,8 +6,6 @@ import "../styles/work.css";
 function WorkExperience() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -64,7 +62,6 @@ function WorkExperience() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

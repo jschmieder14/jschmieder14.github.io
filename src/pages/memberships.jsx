@@ -6,8 +6,6 @@ import "../styles/memberships.css";
 function Memberships() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -35,7 +33,6 @@ function Memberships() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

@@ -6,8 +6,6 @@ import "../styles/professional.css";
 function ProfessionalExperience() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -90,7 +88,6 @@ function ProfessionalExperience() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

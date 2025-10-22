@@ -5,9 +5,8 @@ import "../styles/skills.css";
 
 function Skills() {
   return (
+
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -36,8 +35,8 @@ function Skills() {
         </section>
       </main>
 
-      <Footer />
     </>
+
   );
 }
 

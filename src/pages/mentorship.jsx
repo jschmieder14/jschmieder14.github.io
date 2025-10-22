@@ -6,8 +6,6 @@ import "../styles/mentorship.css";
 function Mentorship() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -63,7 +61,6 @@ function Mentorship() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

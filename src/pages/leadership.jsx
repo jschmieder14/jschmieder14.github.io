@@ -8,8 +8,7 @@ import "../styles/leadership.css";
 function Leadership() {
   return (
     <>
-      <Header />
-      <Navbar />
+
       <main>
         <section>
           <h2>Leadership Experience</h2>
@@ -18,7 +17,7 @@ function Leadership() {
           ))}
         </section>
       </main>
-      <Footer />
+
     </>
   );
 }

@@ -6,8 +6,6 @@ import "../styles/research.css";
 function Research() {
   return (
     <>
-      <Header />
-      <Navbar />
 
               <main>
             <section>
@@ -188,7 +186,6 @@ function Research() {
             </section>
         </main>
 
-              <Footer />
     </>
   );
 }

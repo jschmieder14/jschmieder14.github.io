@@ -6,8 +6,7 @@ import "../styles/involvement.css";
 function Involvement() {
   return (
     <>
-      <Header />
-      <Navbar />
+
 
       <main>
         <section>
@@ -40,7 +39,6 @@ function Involvement() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

@@ -6,8 +6,6 @@ import "../styles/volunteering.css";
 function Volunteering() {
   return (
     <>
-      <Header />
-      <Navbar />
 
               <main>
             <section>
@@ -114,7 +112,6 @@ function Volunteering() {
             </section>
         </main>
 
-      <Footer />
     </>
   );
 }

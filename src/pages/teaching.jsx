@@ -6,8 +6,6 @@ import "../styles/teaching.css";
 function Teaching() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -79,7 +77,6 @@ function Teaching() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+
 
 function Navbar() {
   const [open, setOpen] = useState(false);
@@ -21,9 +23,9 @@ function Navbar() {
       <button onClick={toggleMenu}>☰ Menu</button>
       <div className={open ? "menu" : "hidden"}>
         {links.map((item) => (
-          <a key={item} href={`/src/pages/${item.toLowerCase()}.jsx`}>
+          <Link key={item} to={item === "Home" ? "/" : `/${item.toLowerCase()}`}>
             {item}
-          </a>
+          </Link>
         ))}
       </div>
       <button onClick={toggleDark}>Toggle Dark Mode</button>

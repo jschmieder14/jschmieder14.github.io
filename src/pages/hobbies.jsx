@@ -6,8 +6,6 @@ import "../styles/hobbies.css";
 function Hobbies() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -30,7 +28,6 @@ function Hobbies() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

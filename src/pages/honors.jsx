@@ -6,8 +6,7 @@ import "../styles/honors.css";
 function Honors() {
   return (
     <>
-      <Header />
-      <Navbar />
+
 
       <main>
         <section>
@@ -30,7 +29,6 @@ function Honors() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

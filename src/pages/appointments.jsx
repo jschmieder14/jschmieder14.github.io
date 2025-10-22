@@ -6,8 +6,6 @@ import Footer from "../components/footer.jsx";
 function Appointments() {
   return (
     <>
-      <Header />
-      <Navbar />
 
       <main>
         <section>
@@ -16,7 +14,6 @@ function Appointments() {
         </section>
       </main>
 
-      <Footer />
     </>
   );
 }

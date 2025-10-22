@@ -5,7 +5,7 @@ import ContactForm from "../components/contact_form.jsx";
 function Home() {
   return (
     <>
-      <Header />
+
       <section>
         <h2 className="title"><i>MD/PhD Candidate</i></h2>
         <p className="institution">The University of Toledo</p>
