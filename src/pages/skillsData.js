@@ -1,0 +1,43 @@
+export const skillsData = [
+  {
+    id: 1,
+    category: "Engineering Procedures",
+    skills: [
+      "Python",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Linux",
+      "Visual Basic for Applications (VBA)",
+      "MATLAB",
+      "Flutter",
+      "Dart",
+      "Computer Aided Design (CAD)",
+      "Stereolithography (SLA)",
+      "Fused Deposition Modeling (FDM)",
+      "Lean Manufacturing",
+      "Laser Engraving",
+      "Oxygen Plasma Generation",
+      "Vector Graphics Software",
+    ],
+  },
+  {
+    id: 2,
+    category: "Human Procedures",
+    skills: ["Blood pressure", "Physical exam"],
+  },
+  {
+    id: 3,
+    category: "In vitro",
+    skills: [
+      "Polymerase Chain Reaction (PCR)",
+      "Agarose Gel Electrophoresis",
+      "Polyacrylamide Gel Electrophoresis (PAGE)",
+      "ELISA",
+      "Maxi/Mini/Midiprep",
+      "Bacterial Culture",
+      "Western Blotting",
+      "Electrochemistry",
+    ],
+  },
+];
