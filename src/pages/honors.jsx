@@ -1,7 +1,7 @@
 import Header from "../components/header.jsx";
 import Navbar from "../components/navbar.jsx";
 import Footer from "../components/footer.jsx";
-import { HonorEntry } from "./honorEntry";
+import HonorsEntry from "./honorsEntry";
 import { honorsData } from "./honorsData";
 import "../styles/honors.css";
 
@@ -14,7 +14,7 @@ function Honors() {
         <section>
           <h2>Honors</h2>
           {honorsData.map(honor => (
-            <HonorEntry key={honor.id} {...honor} />
+            <HonorsEntry key={honor.id} {...honor} />
           ))}
         </section>
       </main>

@@ -11,7 +11,7 @@ export default defineConfig({
       '/api': {
         target: 'http://localhost:3000', // Your Node.js backend address
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '') // Optional: remove '/api' prefix before forwarding
+        // rewrite: (path) => path.replace(/^\/api/, '') // Optional: remove '/api' prefix before forwarding
       }
     }
   },

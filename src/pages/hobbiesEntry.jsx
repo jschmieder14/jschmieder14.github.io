@@ -1,4 +1,4 @@
-export function HobbyEntry({ category, interests }) {
+export function HobbiesEntry({ category, interests }) {
   return (
     <article className="interest-category">
       <h3 className="interest-category-title">{category}</h3>

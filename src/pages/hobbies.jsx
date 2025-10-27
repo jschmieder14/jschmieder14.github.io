@@ -1,7 +1,7 @@
 import Header from "../components/header.jsx";
 import Navbar from "../components/navbar.jsx";
 import Footer from "../components/footer.jsx";
-import { HobbyEntry } from "./hobbyEntry";
+import { HobbiesEntry } from "./hobbiesEntry";
 import { hobbiesData } from "./hobbiesData";
 import "../styles/hobbies.css";
 
@@ -14,7 +14,7 @@ function Hobbies() {
         <section>
           <h2>Personal Interests</h2>
           {hobbiesData.map(item => (
-            <HobbyEntry key={item.id} {...item} />
+            <HobbiesEntry key={item.id} {...item} />
           ))}
         </section>
       </main>

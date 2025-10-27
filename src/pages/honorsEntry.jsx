@@ -1,4 +1,4 @@
-export function HonorEntry({ title, year }) {
+function HonorsEntry({ title, year }) {
   return (
     <article className="honor">
       <h3 className="honor-title">{title}</h3>
@@ -6,3 +6,5 @@ export function HonorEntry({ title, year }) {
     </article>
   );
 }
+
+export default HonorsEntry;

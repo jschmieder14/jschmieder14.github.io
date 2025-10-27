@@ -1,7 +1,7 @@
 import Header from "../components/header.jsx";
 import Navbar from "../components/navbar.jsx";
 import Footer from "../components/footer.jsx";
-import { SkillCategory } from "./skillCategory";
+import { SkillsEntry } from "./skillsEntry";
 import { skillsData } from "./skillsData";
 import "../styles/skills.css";
 
@@ -14,7 +14,7 @@ function Skills() {
         <section>
           <h2>Skills</h2>
           {skillsData.map((category) => (
-            <SkillCategory key={category.id} {...category} />
+            <SkillsEntry key={category.id} {...category} />
           ))}
         </section>
       </main>

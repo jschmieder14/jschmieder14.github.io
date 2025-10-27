@@ -1,4 +1,4 @@
-export function SkillCategory({ category, skills }) {
+export function SkillsEntry({ category, skills }) {
   return (
     <article className="skill-category">
       <h3 className="skill-category-title">{category}</h3>

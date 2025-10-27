@@ -1,4 +1,4 @@
-export const membershipsData = [
+export const membershipData = [
   {
     id: 1,
     organization: "American Medical Association",
