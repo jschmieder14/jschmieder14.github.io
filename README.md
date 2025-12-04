@@ -8,6 +8,11 @@ This website showcases my CV and my software skills through the creation of this
 * Comments
 * Logging statements
 * TESTS
+    * Backend unit
+    * Backend initegration
+    * Frontend unit
+    * Frontend integration
+    * End to end tests
 * Add links/pictures/video spots to schemas
 * Standardize Dates
 * Fix schemas to better reflex data entry
