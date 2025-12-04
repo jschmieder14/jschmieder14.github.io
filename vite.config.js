@@ -9,8 +9,9 @@ export default defineConfig({
     historyApiFallback: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:3000', // Your Node.js backend address
+        target: 'http://localhost:8000', // Your Node.js backend address
         changeOrigin: true,
+        secure: false
         // rewrite: (path) => path.replace(/^\/api/, '') // Optional: remove '/api' prefix before forwarding
       }
     }

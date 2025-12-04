@@ -9,7 +9,7 @@ function Appointments() {
 
       <main>
         <section>
-          <h2>Appoiintments</h2>
+          <h2>Appointments</h2>
 
         </section>
       </main>

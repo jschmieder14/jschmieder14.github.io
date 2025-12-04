@@ -1,26 +1,224 @@
-import Header from "../components/header.jsx";
-import Navbar from "../components/navbar.jsx";
-import Footer from "../components/footer.jsx";
+import React, { useState, useEffect } from "react";
 import { MembershipEntry } from "./membershipEntry";
-import { membershipData } from "./membershipData";
+import { useAuth } from '../contexts/authContext.jsx';
 import "../styles/memberships.css";
 
-function Memberships() {
+function Membership() {
+  const [entries, setEntries] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [showPublicOnly, setShowPublicOnly] = useState(true);
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState({});
+  const { user, token } = useAuth();
+  const isAdmin = !!user;
+
+  const fetchEntries = async () => {
+    try {
+      const headers = { 'Content-Type': 'application/json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      
+      const res = await fetch('/api/memberships');  // Fixed plural endpoint
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      
+      const data = await res.json();
+      const filtered = isAdmin 
+        ? (showPublicOnly ? data.filter(e => e.isPublic !== false) : data)
+        : data.filter(e => e.isPublic !== false);
+        
+      setEntries(filtered);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchEntries();
+  }, [token, showPublicOnly]);
+
+  // Toggle visibility
+  const toggleVisibility = async (id, currentIsPublic) => {
+    try {
+      await fetch(`/api/memberships/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ isPublic: !currentIsPublic })
+      });
+      fetchEntries();
+    } catch (err) {
+      console.error('Toggle failed:', err);
+    }
+  };
+
+  // Delete entry
+  const deleteEntry = async (id) => {
+    if (!confirm('Delete this membership?')) return;
+    try {
+      await fetch(`/api/memberships/${id}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      fetchEntries();
+    } catch (err) {
+      console.error('Delete failed:', err);
+    }
+  };
+
+  // Start editing
+  const startEdit = (entry) => {
+    setEditingId(entry._id);
+    setEditForm({
+      organization: entry.organization || '',
+      role: entry.role || '',
+      dateRange: entry.dateRange || '',
+      description: entry.description || ''
+    });
+  };
+
+  // Save edits
+  const saveEdit = async (e) => {
+    e.preventDefault();
+    try {
+      await fetch(`/api/memberships/${editingId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(editForm)
+      });
+      setEditingId(null);
+      setEditForm({});
+      fetchEntries();
+    } catch (err) {
+      console.error('Update failed:', err);
+    }
+  };
+
+  // Add new entry
+  const addEntry = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    try {
+      await fetch('/api/memberships', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(data)
+      });
+      e.target.reset();
+      fetchEntries();
+    } catch (err) {
+      console.error('Add failed:', err);
+    }
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Error: {error}</p>;
+
   return (
-    <>
-      <Header />
-      <Navbar />
-      <main>
-        <section>
-          <h2>Society Memberships</h2>
-          {membershipData.map(item => (
-            <MembershipEntry key={item.id} {...item} />
-          ))}
-        </section>
-      </main>
-      <Footer />
-    </>
+    <section>
+      <h2>Memberships {isAdmin && '(Admin Mode)'}</h2>
+      
+      {isAdmin && (
+        <div className="admin-controls">
+          <label>
+            <input 
+              type="checkbox" 
+              checked={showPublicOnly} 
+              onChange={(e) => setShowPublicOnly(e.target.checked)}
+            />
+            Show Public Only ({entries.length} total)
+          </label>
+        </div>
+      )}
+
+      {entries.map(entry => (
+        <div key={entry._id} className="entry-admin-wrapper">
+          {editingId === entry._id ? (
+            <form onSubmit={saveEdit} className="full-edit-form">
+              <div className="edit-section">
+                <h4>Membership Details</h4>
+                <input
+                  value={editForm.organization || entry.organization || ''}
+                  onChange={(e) => setEditForm({...editForm, organization: e.target.value})}
+                  placeholder="Organization"
+                />
+                <input
+                  value={editForm.role || entry.role || ''}
+                  onChange={(e) => setEditForm({...editForm, role: e.target.value})}
+                  placeholder="Role/Membership Type"
+                />
+                <input
+                  value={editForm.dateRange || entry.dateRange || ''}
+                  onChange={(e) => setEditForm({...editForm, dateRange: e.target.value})}
+                  placeholder="Date Range/Membership Period"
+                />
+                <textarea
+                  value={editForm.description || entry.description || ''}
+                  onChange={(e) => setEditForm({...editForm, description: e.target.value})}
+                  placeholder="Description"
+                  rows="4"
+                />
+              </div>
+              <div className="edit-actions">
+                <button type="submit">Save Changes</button>
+                <button type="button" onClick={() => setEditingId(null)}>Cancel</button>
+              </div>
+            </form>
+          ) : (
+            <>
+              <MembershipEntry {...entry} />
+              <div className="admin-actions">
+                <label className="visibility-toggle">
+                  <input
+                    type="checkbox"
+                    checked={entry.isPublic !== false}
+                    onChange={() => toggleVisibility(entry._id, entry.isPublic)}
+                  />
+                  Public View
+                </label>
+                <button 
+                  onClick={() => startEdit(entry)}
+                  className="edit-btn"
+                >
+                  Edit
+                </button>
+                <button 
+                  onClick={() => deleteEntry(entry._id)}
+                  className="delete-btn"
+                >
+                  Delete
+                </button>
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+
+      {isAdmin && (
+        <div className="add-section">
+          <h3>Add New Membership</h3>
+          <form onSubmit={addEntry}>
+            <input name="organization" placeholder="Organization" required />
+            <input name="role" placeholder="Role/Membership Type" required />
+            <input name="dateRange" placeholder="Date Range/Membership Period" />
+            <textarea name="description" placeholder="Description" rows="3" />
+            <button type="submit">Add Membership</button>
+          </form>
+        </div>
+      )}
+    </section>
   );
 }
 
-export default Memberships;
+export default Membership;

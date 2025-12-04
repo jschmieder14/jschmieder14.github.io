@@ -15,6 +15,7 @@ import Memberships from "./pages/memberships.jsx";
 import Work from "./pages/work.jsx";
 import Skills from "./pages/skills.jsx";
 import Hobbies from "./pages/hobbies.jsx";
+import Login from "./pages/login.jsx";
 import "../index.css";
 
 
@@ -37,6 +38,7 @@ function App() {
         <Route path="work" element={<Work />} />
         <Route path="skills" element={<Skills />} />
         <Route path="hobbies" element={<Hobbies />} />
+        <Route path="login" element={<Login />} />
       </Route>
     </Routes>
   );

@@ -1,26 +1,75 @@
+/*
+
+
+// 1) Basic request logging
+
+// 2) Body parsers
+
+
+// 3) CORS
+
+
+// 4) DB connection
+
+
+// 5) Health check (explicit, simple)
+
+
+// 6) API
+
+// 7) Global error handler
+
+
+// 8) Start server
+
+
+*/
+
+import dotenv from 'dotenv';
 import express from 'express';
+import cors from 'cors';
+import mongoose from 'mongoose';
+import connectDB from './config/db.js';
+import routes from './routes/index.js';
+import errorHandler from './middleware/errorHandler.js';
 
+dotenv.config();
+console.log('JWT_SECRET loaded:', !!process.env.JWT_SECRET ? 'YES' : 'NO');
+
+const PORT = process.env.PORT || 8000;
 const app = express();
-const PORT = 3000;
 
+// DB
+connectDB();
+
+// Middleware
+app.use(cors());
 app.use(express.json());
 
-// Handle contact form POST requests
-app.post('/api/contact', (req, res) => {
-  const { name, email, message } = req.body;
+// Routes
+app.use('/api', routes);
 
-  // Basic validation (additional validation recommended)
-  if (!name || !email || !message) {
-    return res.status(400).json({ error: "All fields are required." });
-  }
+// Error handlers
+app.use(errorHandler);
 
-  // Here you can process/store/send the message, e.g., send email or save to database
-  console.log('Contact form submission:', { name, email, message });
-
-  // For example, respond with success
-  res.json({ message: "Your message was received successfully." });
+const server = app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+// Handle graceful shutdown
+process.on('SIGTERM', () => {
+  console.log('SIGTERM received, shutting down gracefully');
+  server.close(() => {
+    mongoose.connection.close(false, () => {
+      process.exit(0);
+    });
+  });
+});
+
+// Handle port already in use
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.log(`Port ${PORT} is already in use, try: netstat -ano | findstr :${PORT}`);
+    process.exit(1);
+  }
 });
